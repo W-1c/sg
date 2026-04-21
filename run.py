@@ -1,8 +1,11 @@
-# 创建应用实例
-import sys
-
+# -*- coding: utf-8 -*-
+import os
 from wxcloudrun import app
 
-# 启动Flask Web服务
 if __name__ == '__main__':
-    app.run(host=sys.argv[1], port=sys.argv[2])
+    # 获取环境变量
+    host = os.environ.get('FLASK_HOST', '0.0.0.0')
+    port = int(os.environ.get('FLASK_PORT', 80))
+    debug = os.environ.get('FLASK_ENV', 'development') == 'development'
+
+    app.run(host=host, port=port, debug=debug)

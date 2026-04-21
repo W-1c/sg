@@ -1,18 +1,20 @@
-import json
+# -*- coding: utf-8 -*-
 
-from flask import Response
-
-
-def make_succ_empty_response():
-    data = json.dumps({'code': 0, 'data': {}})
-    return Response(data, mimetype='application/json')
-
-
-def make_succ_response(data):
-    data = json.dumps({'code': 0, 'data': data})
-    return Response(data, mimetype='application/json')
-
-
-def make_err_response(err_msg):
-    data = json.dumps({'code': -1, 'errorMsg': err_msg})
-    return Response(data, mimetype='application/json')
+class BaseResponse:
+    """统一响应结构"""
+    
+    @staticmethod
+    def success(data=None, message='success'):
+        return {
+            'code': 0,
+            'message': message,
+            'data': data
+        }
+    
+    @staticmethod
+    def error(message, code=-1, data=None):
+        return {
+            'code': code,
+            'message': message,
+            'data': data
+        }
